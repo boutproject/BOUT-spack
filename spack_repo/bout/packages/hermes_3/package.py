@@ -72,6 +72,7 @@ class Hermes3(CMakePackage):
     version("1.5.2rc20261023", commit="0caba57942a0f0d9996b6806a13d8fbbc0d0fc1f")
     version("1.5.3rc20261113", commit="382ab0b56fe02bfd3eecbf3f73ca8a10166961b8")
     version("1.5.4rc20261202", commit="9ad70f9cded1dd55e6697a1a690d35282d19150a")
+    version("1.5.4rc20261205", commit="6f860588bba4fde29abc24cc2682775d4d8b75db")
 
     variant(
         "limiter",
@@ -104,6 +105,7 @@ class Hermes3(CMakePackage):
     depends_on("boutpp@5.2.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("boutpp@5.2.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("boutpp@5.2.1rc20261113:", when="@1.5.3rc20261113:")
+    depends_on("boutpp@5.2.1rc20261205:", when="@1.5.4rc20261205:")
 
     depends_on("netcdf-cxx4", type=("build", "link"))
     # Need boutdata for boutupgrader script, even when not installing xhermes
@@ -111,6 +113,7 @@ class Hermes3(CMakePackage):
     depends_on("py-boutdata@0.4.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("py-boutdata@0.4.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
+    depends_on("py-boutdata@0.4.1rc20261205:", when="@1.5.4rc20261205:")
 
     # Variant-controlled dependencies
     depends_on("py-xhermes", when="+xhermes", type=("run"))
