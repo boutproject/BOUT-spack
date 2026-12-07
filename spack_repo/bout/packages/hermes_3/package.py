@@ -98,36 +98,40 @@ class Hermes3(CMakePackage):
         description="Update submodules during build",
     )
 
+    # ===== Core dependencies =====
     depends_on("c", type="build")
     depends_on("cxx", type="build")
     depends_on("cmake@3.24:", type="build")
     depends_on("fftw", type=("build", "link"))
     depends_on("mpi", type=("build", "link", "run"))
+    depends_on("netcdf-cxx4", type=("build", "link"))
+
+    # BOUT++
     depends_on("boutpp", type=("build", "link"))
     depends_on("boutpp@5.2.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("boutpp@5.2.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("boutpp@5.2.1rc20261113:", when="@1.5.3rc20261113:")
 
-    depends_on("netcdf-cxx4", type=("build", "link"))
-    # Need boutdata for boutupgrader script, even when not installing xhermes
+    # boutdata (required for the boutupgrader script, even when not installing xhermes)
     depends_on("py-boutdata@0.3.0:", type=("run"))
     depends_on("py-boutdata@0.4.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("py-boutdata@0.4.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
 
-    # pytest is required for some tests
+    # pytest (required for some tests)
     depends_on("py-pytest", when="+tests", type=("run"))
 
     # snaptol (required for some tests)
     depends_on("py-snaptol@0.1.1:", when="@1.5.3rc20261110: +tests", type=("run"))
 
-    # Variant-controlled dependencies
+    # ===== Variant-controlled dependencies =====
     # xhermes is only required if the +tests variant is enabled
     depends_on("py-xhermes", when="+tests", type=("run"))
     depends_on("py-xhermes@0.1.1:", when="@1.4.2rc20260212: +tests")
     depends_on("py-xhermes@0.1.2rc20260611:", when="@1.4.2rc20260615: +tests")
     depends_on("py-xhermes@0.2.1rc20260727:", when="@1.4.2rc20260727: +tests")
 
+    # VANTAGE-Reactions
     if vantagereactions_pkg_available():
         depends_on("vantagereactions", when="+vantagereactions", type=("build", "link"))
         depends_on("petsc+hdf5+mpi", when="+vantagereactions", type=("build", "link"))
