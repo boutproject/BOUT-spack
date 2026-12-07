@@ -5,7 +5,7 @@
 
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 from spack.error import InstallError
-from spack.package import depends_on, license, maintainers, variant, version
+from spack.package import depends_on, license, maintainers, requires, variant, version
 import spack.repo
 
 
@@ -80,6 +80,7 @@ class Hermes3(CMakePackage):
         values=("MC", "MinMod"),
         multi=False,
     )
+    variant("tests", default=True, description="Build the Hermes-3 tests")
     variant(
         "xhermes", default=True, description="Builds xhermes (required for some tests)."
     )
@@ -94,6 +95,9 @@ class Hermes3(CMakePackage):
         default=False,
         description="Update submodules during build",
     )
+
+    # xhermes is a hard-requirement if tests are enabled
+    requires("+xhermes", when="+tests", msg="Running tests requires +xhermes")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
@@ -129,6 +133,7 @@ class Hermes3(CMakePackage):
         # Definitions controlled by variants
         variant_defs = {
             "HERMES_SLOPE_LIMITER": "limiter",
+            "HERMES_TESTS": "tests",
             "HERMES_USE_VANTAGE": "vantagereactions",
             "HERMES_UPDATE_GIT_SUBMODULE": "updatesubmodules",
         }
