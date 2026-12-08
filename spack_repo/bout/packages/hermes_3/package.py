@@ -5,7 +5,7 @@
 
 from spack_repo.builtin.build_systems.cmake import CMakePackage
 from spack.error import InstallError
-from spack.package import depends_on, license, maintainers, requires, variant, version
+from spack.package import depends_on, license, maintainers, variant, version
 import spack.repo
 
 
@@ -80,9 +80,10 @@ class Hermes3(CMakePackage):
         values=("MC", "MinMod"),
         multi=False,
     )
-    variant("tests", default=True, description="Build the Hermes-3 tests")
     variant(
-        "xhermes", default=True, description="Builds xhermes (required for some tests)."
+        "tests",
+        default=True,
+        description="Build the Hermes-3 tests. Makes xhermes a dependency.",
     )
     variant(
         "vantagereactions",
@@ -95,9 +96,6 @@ class Hermes3(CMakePackage):
         default=False,
         description="Update submodules during build",
     )
-
-    # xhermes is a hard-requirement if tests are enabled
-    requires("+xhermes", when="+tests", msg="Running tests requires +xhermes")
 
     depends_on("c", type="build")
     depends_on("cxx", type="build")
@@ -117,10 +115,11 @@ class Hermes3(CMakePackage):
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
 
     # Variant-controlled dependencies
-    depends_on("py-xhermes", when="+xhermes", type=("run"))
-    depends_on("py-xhermes@0.1.1:", when="@1.4.2rc20260212: +xhermes")
-    depends_on("py-xhermes@0.1.2rc20260611:", when="@1.4.2rc20260615: +xhermes")
-    depends_on("py-xhermes@0.2.1rc20260727:", when="@1.4.2rc20260727: +xhermes")
+    # xhermes is only required if the +tests variant is enabled
+    depends_on("py-xhermes", when="+tests", type=("run"))
+    depends_on("py-xhermes@0.1.1:", when="@1.4.2rc20260212: +tests")
+    depends_on("py-xhermes@0.1.2rc20260611:", when="@1.4.2rc20260615: +tests")
+    depends_on("py-xhermes@0.2.1rc20260727:", when="@1.4.2rc20260727: +tests")
 
     if vantagereactions_pkg_available():
         depends_on("vantagereactions", when="+vantagereactions", type=("build", "link"))
