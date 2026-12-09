@@ -81,7 +81,9 @@ class Hermes3(CMakePackage):
         multi=False,
     )
     variant(
-        "xhermes", default=True, description="Builds xhermes (required for some tests)."
+        "tests",
+        default=True,
+        description="Build the Hermes-3 tests. Makes xhermes a dependency.",
     )
     variant(
         "vantagereactions",
@@ -113,10 +115,11 @@ class Hermes3(CMakePackage):
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
 
     # Variant-controlled dependencies
-    depends_on("py-xhermes", when="+xhermes", type=("run"))
-    depends_on("py-xhermes@0.1.1:", when="@1.4.2rc20260212: +xhermes")
-    depends_on("py-xhermes@0.1.2rc20260611:", when="@1.4.2rc20260615: +xhermes")
-    depends_on("py-xhermes@0.2.1rc20260727:", when="@1.4.2rc20260727: +xhermes")
+    # xhermes is only required if the +tests variant is enabled
+    depends_on("py-xhermes", when="+tests", type=("run"))
+    depends_on("py-xhermes@0.1.1:", when="@1.4.2rc20260212: +tests")
+    depends_on("py-xhermes@0.1.2rc20260611:", when="@1.4.2rc20260615: +tests")
+    depends_on("py-xhermes@0.2.1rc20260727:", when="@1.4.2rc20260727: +tests")
 
     if vantagereactions_pkg_available():
         depends_on("vantagereactions", when="+vantagereactions", type=("build", "link"))
@@ -129,6 +132,7 @@ class Hermes3(CMakePackage):
         # Definitions controlled by variants
         variant_defs = {
             "HERMES_SLOPE_LIMITER": "limiter",
+            "HERMES_TESTS": "tests",
             "HERMES_USE_VANTAGE": "vantagereactions",
             "HERMES_UPDATE_GIT_SUBMODULE": "updatesubmodules",
         }
