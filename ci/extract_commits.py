@@ -16,7 +16,7 @@ args = parser.parse_args()
 requirements_path = pathlib.Path(args.hermes_dir) / "ci" / "requirements.txt"
 requirements = requirements_path.read_text()
 commits = {}
-for python_dependency in ["boutdata", "xbout", "xhermes"]:
+for python_dependency in ["boutdata", "snaptol", "xbout", "xhermes"]:
     pkg_name = f"py-{python_dependency}"
     m = re.search(
         rf"{python_dependency}\s*@\s*git\+https://github\.com/.+?@([0-9a-f]+)",

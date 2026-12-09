@@ -70,6 +70,7 @@ class Hermes3(CMakePackage):
     version("1.4.2rc20260615", commit="c8aa7969ee288862a5af3201db61d932ff64b377")
     version("1.4.2rc20260727", commit="a1c3ba381f87686d5a6ee8bf52226886ece6bb1d")
     version("1.5.2rc20261023", commit="0caba57942a0f0d9996b6806a13d8fbbc0d0fc1f")
+    version("1.5.3rc20261110", commit="e1546b1cb93bf6be8f2b197cf4bff4089e9813f3")
     version("1.5.3rc20261113", commit="382ab0b56fe02bfd3eecbf3f73ca8a10166961b8")
     version("1.5.4rc20261202", commit="9ad70f9cded1dd55e6697a1a690d35282d19150a")
 
@@ -113,6 +114,12 @@ class Hermes3(CMakePackage):
     depends_on("py-boutdata@0.4.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("py-boutdata@0.4.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
+
+    # pytest is required for some tests
+    depends_on("py-pytest", when="+tests", type=("run"))
+
+    # snaptol (required for some tests)
+    depends_on("py-snaptol@0.1.1:", when="@1.5.3rc20261110: +tests", type=("run"))
 
     # Variant-controlled dependencies
     # xhermes is only required if the +tests variant is enabled
