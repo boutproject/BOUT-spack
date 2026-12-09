@@ -15,7 +15,7 @@ from spack.version import infinity_versions
 
 # script/global scope storage
 _git_fetcher_cache = {}
-_h3_variant_triggered_dependencies = {"py-xhermes": "tests"}
+_h3_variant_triggered_dependencies = {"py-snaptol": "tests", "py-xhermes": "tests"}
 _repo_ref_cache = {}
 
 
