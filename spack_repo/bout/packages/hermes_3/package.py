@@ -56,6 +56,7 @@ class Hermes3(CMakePackage):
         "1.5.1",
         "1.5.2",
         "1.5.3",
+        "1.5.4",
     ]
     for v in tagged_versions:
         version(v, tag=f"v{v}", submodules=True)
@@ -111,12 +112,14 @@ class Hermes3(CMakePackage):
     depends_on("boutpp@5.2.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("boutpp@5.2.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("boutpp@5.2.1rc20261113:", when="@1.5.3rc20261113:")
+    depends_on("boutpp@5.2.1rc20261209:", when="@1.5.4:")
 
     # boutdata (required for the boutupgrader script, even when not installing xhermes)
     depends_on("py-boutdata@0.3.0:", type=("run"))
     depends_on("py-boutdata@0.4.1rc20260727:", when="@1.4.2rc20260727:")
     depends_on("py-boutdata@0.4.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("py-boutdata@0.4.1rc20261202:", when="@1.5.4rc20261202:")
+    depends_on("py-boutdata@0.4.1rc20261209:", when="@1.5.4:")
 
     # pytest (required for some tests)
     depends_on("py-pytest", when="+tests", type=("run"))
