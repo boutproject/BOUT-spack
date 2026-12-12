@@ -46,6 +46,7 @@ class Boutpp(CMakePackage):
     version("5.2.1rc20261023", commit="8177bdb76d9e90b245f87f78965f88080ead92c9")
     version("5.2.1rc20261113", commit="e340f2474c76cb94f0d6de71463a3c68a0282d98")
     version("5.2.1rc20261209", commit="323fe4c35907efb72bda91dcb7d8e5f4a8598996")
+    version("5.2.1rc20261212", commit="41d6b7aa41fefb69b10c0503abb2e216c5c650ad")
 
     # Patches
     patch("fix_thirdparty_cmake_v5.0.0.patch", when="@5.0.0")

@@ -74,6 +74,7 @@ class Hermes3(CMakePackage):
     version("1.5.3rc20261110", commit="e1546b1cb93bf6be8f2b197cf4bff4089e9813f3")
     version("1.5.3rc20261113", commit="382ab0b56fe02bfd3eecbf3f73ca8a10166961b8")
     version("1.5.4rc20261202", commit="9ad70f9cded1dd55e6697a1a690d35282d19150a")
+    version("1.5.5rc20261212", commit="5723a675480141eee8d6aa9f2a9e51471a8d48db")
 
     variant(
         "limiter",
@@ -113,6 +114,7 @@ class Hermes3(CMakePackage):
     depends_on("boutpp@5.2.1rc20261023:", when="@1.5.2rc20261023:")
     depends_on("boutpp@5.2.1rc20261113:", when="@1.5.3rc20261113:")
     depends_on("boutpp@5.2.1rc20261209:", when="@1.5.4:")
+    depends_on("boutpp@5.2.1rc20261212:", when="@1.5.5rc20261212:")
 
     # boutdata (required for the boutupgrader script, even when not installing xhermes)
     depends_on("py-boutdata@0.3.0:", type=("run"))
